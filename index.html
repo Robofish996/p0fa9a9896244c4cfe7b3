@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="refresh" content="60">
+  <title>Job Applications Tracker</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f6f3;
+      --ink: #171717;
+      --muted: #5c5c5c;
+      --line: #d9d7d2;
+      --card: #ffffff;
+      --link: #0b57d0;
+      --ok-bg: #e6f4ea;
+      --ok-ink: #0d5c32;
+      --warn-bg: #fff3d6;
+      --warn-ink: #7a4e00;
+      --danger-bg: #fdecea;
+      --danger-ink: #a11b1b;
+      --accent-bg: #e8f0fe;
+      --accent-ink: #173ea8;
+      --neutral-bg: #eeeeee;
+      --neutral-ink: #3a3a3a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --ink: #f3f3f3;
+        --muted: #b0b0b0;
+        --line: #3a3a3a;
+        --card: #1c1c1c;
+        --link: #8ab4f8;
+        --ok-bg: #14351f;
+        --ok-ink: #b6ebc6;
+        --warn-bg: #3d2e0b;
+        --warn-ink: #f2d089;
+        --danger-bg: #3a1515;
+        --danger-ink: #f5b4b4;
+        --accent-bg: #1b2c4a;
+        --accent-ink: #c3d6ff;
+        --neutral-bg: #2a2a2a;
+        --neutral-ink: #d8d8d8;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+    }
+    .count {
+      font-size: 1rem;
+      margin: 0 0 0.15rem;
+    }
+    .updated, .note, .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0 0 0.35rem;
+    }
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin: 1.5rem 0 0.6rem;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: none;
+    }
+    td { font-size: 0.92rem; }
+    col.role { width: 40%; }
+    col.loc { width: 18%; }
+    col.meta { width: 20%; }
+    col.stat { width: 22%; }
+    a.role {
+      color: var(--link);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 0.15rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 650;
+      line-height: 1.25;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      max-width: 100%;
+      white-space: normal;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger-ink); }
+    .badge.accent { background: var(--accent-bg); color: var(--accent-ink); }
+    .badge.neutral { background: var(--neutral-bg); color: var(--neutral-ink); }
+    @media (max-width: 420px) {
+      th, td { padding: 0.55rem 0.45rem; }
+      td { font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Job Applications Tracker</h1>
+    <p class="count">10 applied · 7 in progress · 0 interviews</p>
+    <p class="updated">Last updated 30 Nov 2026, 17:03 SAST</p>
+    <p class="hint">This page refreshes itself every 60 seconds.</p>
+
+    <h2>Applied</h2>
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col class="role"><col class="loc"><col class="meta"><col class="stat">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Location</th>
+            <th>Applied</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr><td><a class="role" href="https://za.indeed.com/viewjob?jk=22c5f3a3002793e7" target="_blank" rel="noopener noreferrer">Service Delivery Manager (EMEA)</a><div class="sub">OryxAlign</div></td><td>Cape Town</td><td>30 Nov<div class="sub">Indeed</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://www.careers24.com/now-hiring/5075-iqbusiness-south-africa/jobs/adverts/2399913-technical-service-delivery-manager-stellenbosch/" target="_blank" rel="noopener noreferrer">Technical Service Delivery Manager</a><div class="sub">iqbusiness</div></td><td>Stellenbosch</td><td>30 Nov<div class="sub">Careers24</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://za.linkedin.com/jobs/view/team-lead-managed-services-at-ntt-data-inc-4475226279" target="_blank" rel="noopener noreferrer">Team Lead, Managed Services</a><div class="sub">NTT DATA</div></td><td>Cape Town</td><td>30 Nov<div class="sub">NTT careers site</div></td><td><span class="badge neutral">Applied</span></td></tr>
+<tr><td><a class="role" href="https://www.careers24.com/now-hiring/5075-iqbusiness-south-africa/jobs/adverts/2401241-technical-team-lead-stellenbosch/" target="_blank" rel="noopener noreferrer">Technical Team Lead</a><div class="sub">iqbusiness</div></td><td>Stellenbosch</td><td>30 Nov<div class="sub">Careers24</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://za.linkedin.com/jobs/view/tech-support-team-lead-at-sataya-4494611026" target="_blank" rel="noopener noreferrer">Tech Support Team Lead (L3)</a><div class="sub">Sataya · Circa R53,000 / mo</div></td><td>Cape Town</td><td>30 Nov<div class="sub">LinkedIn Easy Apply</div></td><td><span class="badge neutral">Applied</span></td></tr>
+<tr><td><a class="role" href="https://za.linkedin.com/jobs/view/service-delivery-manager-south-african-reserve-bank-at-logicalis-sa-4496332681" target="_blank" rel="noopener noreferrer">Service Delivery Manager - South African Reserve Bank</a><div class="sub">Logicalis SA</div></td><td>Pretoria</td><td>30 Nov<div class="sub">Workday</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://www.careers24.com/jobs/adverts/2395192-service-delivery-manager-team-lead-pretoria/" target="_blank" rel="noopener noreferrer">Service Delivery Manager (Team Lead)</a><div class="sub">Goldman Tech client · R63,333 / mo</div></td><td>Pretoria</td><td>30 Nov<div class="sub">Careers24</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://www.careers24.com/jobs/adverts/2392946-bpo-client-and-service-delivery-manager-gauteng/" target="_blank" rel="noopener noreferrer">BPO Client and Service Delivery Manager</a><div class="sub">Anchora</div></td><td>Remote SA</td><td>30 Nov<div class="sub">Careers24</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://www.careers24.com/jobs/adverts/2398238-application-support-team-lead-durban/" target="_blank" rel="noopener noreferrer">Application Support Team Lead</a><div class="sub">BET Software</div></td><td>Durban</td><td>30 Nov<div class="sub">Careers24</div></td><td><span class="badge ok">Confirmation received</span></td></tr>
+<tr><td><a class="role" href="https://za.linkedin.com/jobs/view/product-owner-at-klipboard-4440591586" target="_blank" rel="noopener noreferrer">Product Owner</a><div class="sub">Klipboard</div></td><td>Johannesburg</td><td>30 Nov<div class="sub">ADP</div></td><td><span class="badge neutral">Applied</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Updates automatically from your Gmail and Outlook every 2 hours on weekdays.</p>
+
+    <h2>Busy applying to</h2>
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col class="role"><col class="loc"><col class="meta"><col class="stat">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Location</th>
+            <th>Route</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr><td><a class="role" href="https://www.executiveplacements.com/Jobs/I/Inuka-IT-Service-Manager-1348118-Job-Search-11-20-2026-05-00-14-AM.asp" target="_blank" rel="noopener noreferrer">IT Service Manager</a><div class="sub">Inuka · Up to R86,000 / mo</div></td><td>Bellville</td><td>Exec Placements</td><td><span class="badge accent">To apply</span></td></tr>
+<tr><td><a class="role" href="https://hireresolve.co.za/job/service-desk-lead/" target="_blank" rel="noopener noreferrer">Service Desk Lead</a><div class="sub">Financial services group</div></td><td>Pretoria</td><td>Hire Resolve</td><td><span class="badge warn">Email apply – waiting for your OK</span></td></tr>
+<tr><td><a class="role" href="https://cloudbox.bamboohr.com/careers/73" target="_blank" rel="noopener noreferrer">Service Desk Manager</a><div class="sub">Cloudbox</div></td><td>Cape Town</td><td>BambooHR</td><td><span class="badge accent">To apply</span></td></tr>
+<tr><td><a class="role" href="https://careerseng-teleperformance.icims.com/jobs/80361/it-service-delivery-manager-%28645%29/job" target="_blank" rel="noopener noreferrer">IT Service Delivery Manager (645) - BFSI multi-country delivery</a><div class="sub">Teleperformance</div></td><td>Cape Town</td><td>Indeed</td><td><span class="badge accent">To apply</span></td></tr>
+<tr><td><a class="role" href="https://za.linkedin.com/jobs/view/service-delivery-manager-at-altron-digital-business-4495985006" target="_blank" rel="noopener noreferrer">Service Delivery Manager</a><div class="sub">Altron</div></td><td>Cape Town</td><td>LinkedIn</td><td><span class="badge warn">Needs account</span></td></tr>
+<tr><td><a class="role" href="https://mukuru.breezy.hr/p/736c6a064eea-it-operations-manager" target="_blank" rel="noopener noreferrer">IT Operations Manager</a><div class="sub">Mukuru</div></td><td>Cape Town</td><td>Breezy</td><td><span class="badge accent">To apply</span></td></tr>
+<tr><td><a class="role" href="https://www.diopoint.co.za/vacancy/service-delivery-manager/" target="_blank" rel="noopener noreferrer">Service Delivery Manager</a><div class="sub">Diopoint</div></td><td>Johannesburg</td><td>Diopoint</td><td><span class="badge accent">To apply</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">A Datafin Cape Town listing was skipped as a likely duplicate of the Inuka role.</p>
+  </main>
+</body>
+</html>
